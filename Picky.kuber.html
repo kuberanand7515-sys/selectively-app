@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Selectively Interested 🥂</title>
+<meta name="theme-color" content="#2d2640"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Selectively 🥂"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="description" content="My personal portfolio and girl rating app 💖"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232d2640'/%3E%3Ctext y='.9em' font-size='75' x='12'%3E%F0%9F%A5%82%3C/text%3E%3C/svg%3E"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232d2640'/%3E%3Ctext y='.9em' font-size='75' x='12'%3E%F0%9F%A5%82%3C/text%3E%3C/svg%3E"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;700;900&display=swap');
+:root{
+  --pink:#ff6eb4;--yellow:#ffe45e;--blue:#4fc3f7;
+  --green:#69f0ae;--purple:#ce93d8;--bg:#fff9f0;
+  --dark:#2d2640;--card:#ffffff;--radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--dark);overflow-x:hidden;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:var(--dark);display:flex;align-items:center;justify-content:space-between;padding:12px 40px;box-shadow:0 4px 20px rgba(0,0,0,0.2);}
+.nav-logo{font-family:'Boogaloo',cursive;font-size:1.6rem;color:var(--yellow);letter-spacing:1px;}
+.nav-links{display:flex;gap:20px;}
+.nav-links a{color:#fff;text-decoration:none;font-weight:700;font-size:0.9rem;padding:6px 14px;border-radius:50px;transition:all 0.2s;}
+.nav-links a:hover{background:var(--pink);transform:scale(1.08);}
+
+/* HERO */
+.hero{min-height:92vh;background:linear-gradient(135deg,#2d2640 0%,#3a3060 50%,#1a1a2e 100%);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:60px 20px;}
+.bubble{position:absolute;border-radius:50%;opacity:0.15;animation:floatBubble 6s ease-in-out infinite;}
+.bubble:nth-child(1){width:180px;height:180px;background:var(--pink);top:10%;left:5%;animation-delay:0s;}
+.bubble:nth-child(2){width:120px;height:120px;background:var(--blue);top:60%;right:8%;animation-delay:1.5s;}
+.bubble:nth-child(3){width:90px;height:90px;background:var(--yellow);bottom:10%;left:20%;animation-delay:3s;}
+.bubble:nth-child(4){width:60px;height:60px;background:var(--green);top:20%;right:25%;animation-delay:2s;}
+@keyframes floatBubble{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-24px) scale(1.05);}}
+.hero-content{position:relative;z-index:2;}
+.hero-avatar{width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-size:4rem;box-shadow:0 0 0 6px rgba(255,110,180,0.3),0 8px 30px rgba(0,0,0,0.3);animation:popIn 0.7s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes popIn{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+.hero h1{font-family:'Boogaloo',cursive;font-size:clamp(2.8rem,7vw,5rem);color:#fff;line-height:1.1;animation:slideUp 0.6s 0.2s both;}
+.hero h1 .highlight{color:var(--yellow);display:inline-block;animation:wiggle 1.5s 1.5s ease-in-out infinite;}
+@keyframes wiggle{0%,100%{transform:rotate(-2deg);}50%{transform:rotate(2deg);}}
+.hero p{color:rgba(255,255,255,0.8);font-size:1.15rem;margin:16px auto 32px;max-width:500px;animation:slideUp 0.6s 0.4s both;}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:slideUp 0.6s 0.6s both;}
+.btn{padding:12px 28px;border-radius:50px;font-weight:800;font-size:1rem;cursor:pointer;border:none;text-decoration:none;transition:transform 0.18s,box-shadow 0.18s;display:inline-block;font-family:'Nunito',sans-serif;}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 8px 24px rgba(0,0,0,0.25);}
+.btn-primary{background:var(--pink);color:#fff;}
+.btn-secondary{background:var(--yellow);color:var(--dark);}
+
+/* SECTIONS */
+section{padding:80px 20px;}
+.section-title{text-align:center;margin-bottom:48px;}
+.section-title h2{font-family:'Boogaloo',cursive;font-size:clamp(2rem,5vw,3rem);color:var(--dark);}
+.section-title p{color:#888;margin-top:8px;font-size:1.05rem;}
+.pill{display:inline-block;padding:4px 16px;border-radius:50px;font-size:0.85rem;font-weight:700;margin-bottom:12px;}
+
+/* ABOUT */
+#about{background:#fff;}
+.about-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;}
+@media(max-width:640px){.about-grid{grid-template-columns:1fr;}}
+.about-card{background:var(--bg);border-radius:var(--radius);padding:32px;border:3px solid var(--yellow);}
+.about-card h3{font-family:'Boogaloo',cursive;font-size:1.7rem;margin-bottom:12px;}
+.about-card p{line-height:1.7;color:#555;}
+.skills-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+.skill-tag{padding:6px 16px;border-radius:50px;font-weight:700;font-size:0.85rem;}
+
+/* PROJECTS */
+#projects{background:var(--bg);}
+.projects-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.project-card{background:var(--card);border-radius:var(--radius);padding:28px 24px;border:3px solid transparent;transition:transform 0.2s,box-shadow 0.2s;cursor:default;}
+.project-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,0,0,0.1);}
+.project-card:nth-child(1){border-color:var(--pink);}
+.project-card:nth-child(2){border-color:var(--blue);}
+.project-card:nth-child(3){border-color:var(--green);}
+.project-emoji{font-size:2.4rem;margin-bottom:14px;}
+.project-card h3{font-family:'Boogaloo',cursive;font-size:1.4rem;margin-bottom:8px;}
+.project-card p{color:#666;line-height:1.6;font-size:0.95rem;}
+
+/* GIRL RATING */
+#bars{background:var(--dark);}
+#bars .section-title h2{color:var(--yellow);}
+#bars .section-title p{color:rgba(255,255,255,0.6);}
+.bar-editor{max-width:700px;margin:0 auto 40px;background:rgba(255,255,255,0.06);border-radius:var(--radius);padding:28px;border:2px dashed rgba(255,255,255,0.15);}
+.bar-editor h3{color:#fff;font-family:'Boogaloo',cursive;font-size:1.4rem;margin-bottom:16px;}
+.bar-form{display:flex;gap:12px;flex-wrap:wrap;}
+.bar-form input{flex:1;min-width:160px;padding:10px 16px;border-radius:50px;border:2px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;font-family:'Nunito',sans-serif;font-size:0.95rem;font-weight:600;}
+.bar-form input::placeholder{color:rgba(255,255,255,0.4);}
+.bar-form input:focus{outline:none;border-color:var(--pink);}
+.bars-container{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+.bar-card{background:rgba(255,255,255,0.06);border-radius:var(--radius);padding:28px;border:2px solid rgba(255,255,255,0.1);transition:transform 0.2s,border-color 0.2s;position:relative;overflow:hidden;}
+.bar-card:hover{transform:translateY(-5px);border-color:var(--pink);}
+.bar-card.winner{border-color:var(--yellow);}
+.winner-badge{position:absolute;top:16px;right:16px;background:var(--yellow);color:var(--dark);font-weight:800;font-size:0.75rem;padding:4px 12px;border-radius:50px;}
+.bar-name{font-family:'Boogaloo',cursive;font-size:1.6rem;color:#fff;margin-bottom:16px;}
+.bar-rating-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.bar-rating-label{color:rgba(255,255,255,0.6);font-size:0.82rem;width:100px;font-weight:700;}
+.bar-stars{font-size:1.2rem;cursor:pointer;}
+.bar-stars span{transition:transform 0.15s;display:inline-block;}
+.bar-stars span:hover{transform:scale(1.3);}
+.bar-score{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:center;}
+.score-label{color:rgba(255,255,255,0.5);font-size:0.85rem;font-weight:700;}
+.score-value{font-family:'Boogaloo',cursive;font-size:2rem;color:var(--green);}
+.score-value.best{color:var(--yellow);}
+.verdict{max-width:700px;margin:32px auto 0;background:rgba(255,255,255,0.05);border-radius:var(--radius);padding:24px 32px;text-align:center;border:2px solid rgba(255,255,255,0.1);display:none;}
+.verdict.show{display:block;}
+.verdict h3{font-family:'Boogaloo',cursive;font-size:1.8rem;color:var(--yellow);margin-bottom:8px;}
+.verdict p{color:rgba(255,255,255,0.7);font-size:1rem;}
+
+/* CONTACT */
+#contact{background:#fff;}
+.contact-box{max-width:600px;margin:0 auto;text-align:center;}
+.contact-box p{color:#666;margin-bottom:28px;line-height:1.7;}
+.social-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:12px;}
+.social-btn{padding:10px 24px;border-radius:50px;font-weight:800;font-size:0.95rem;text-decoration:none;transition:transform 0.2s;display:inline-flex;align-items:center;gap:8px;}
+.social-btn:hover{transform:scale(1.08);}
+
+/* FOOTER */
+footer{background:var(--dark);color:rgba(255,255,255,0.4);text-align:center;padding:24px;font-size:0.9rem;}
+footer span{color:var(--pink);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.6s,transform 0.6s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🥂 Selectively Interested</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#bars">💖 Girls</a>
+    <a href="#contact">Contact</a>
+    <button id="install-btn" onclick="installApp()" style="display:none;background:var(--yellow);color:var(--dark);border:none;padding:7px 18px;border-radius:50px;font-weight:800;font-size:0.85rem;cursor:pointer;align-items:center;gap:6px;font-family:Nunito,sans-serif;">📲 Install App</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="bubble"></div><div class="bubble"></div>
+  <div class="bubble"></div><div class="bubble"></div>
+  <div class="hero-content">
+    <div class="hero-avatar">🌟</div>
+    <h1>Hey, I'm <span class="highlight">Me!</span></h1>
+    <p>Not everyone gets my attention — but you're here, so lucky you 😏<br>Welcome to my world. Try to keep up. 🥂</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">See My Work 🚀</a>
+      <a href="#bars" class="btn btn-secondary">Rate the Girls 💖</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-title reveal">
+    <span class="pill" style="background:var(--yellow);color:var(--dark);">👋 Who am I?</span>
+    <h2>About Me</h2>
+    <p>A little bit about the human behind this site</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card reveal" style="border-color:var(--pink)">
+      <h3>🙋 Hi there!</h3>
+      <p>I'm a curious, creative person who loves building things, trying new places, and having a good time. This is my personal space to show off what I do and what I love!</p>
+      <p style="margin-top:12px">📍 Based somewhere awesome &nbsp;|&nbsp; ☕ Coffee-powered</p>
+    </div>
+    <div class="about-card reveal" style="border-color:var(--blue)">
+      <h3>🛠️ My Skills</h3>
+      <p>Here's what I'm good at:</p>
+      <div class="skills-list">
+        <span class="skill-tag" style="background:#ffe0f0;color:#c2185b">HTML/CSS</span>
+        <span class="skill-tag" style="background:#e3f2fd;color:#1565c0">JavaScript</span>
+        <span class="skill-tag" style="background:#e8f5e9;color:#2e7d32">Problem Solving</span>
+        <span class="skill-tag" style="background:#fff9c4;color:#f57f17">Creativity</span>
+        <span class="skill-tag" style="background:#f3e5f5;color:#7b1fa2">Good Vibes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-title reveal">
+    <span class="pill" style="background:var(--green);color:var(--dark);">💡 What I've built</span>
+    <h2>My Projects</h2>
+    <p>A few things I'm proud of</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-emoji">🌐</div>
+      <h3>This Website!</h3>
+      <p>My very own personal portfolio — built with love, color, and a whole lot of attitude. You're looking at it right now!</p>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-emoji">🎯</div>
+      <h3>Cool Project #2</h3>
+      <p>Add your own project here! Describe what you built, what you learned, and what problem it solved.</p>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-emoji">🚀</div>
+      <h3>Amazing Project #3</h3>
+      <p>Another awesome thing you've worked on. The world needs to know about your great work!</p>
+    </div>
+  </div>
+</section>
+
+<section id="bars">
+  <div class="section-title reveal">
+    <span class="pill" style="background:var(--pink);color:#fff;">💖 The Ultimate Girl Rating</span>
+    <h2>Who's the Best? 💕</h2>
+    <p>Rate each girl and find out who truly has your heart</p>
+  </div>
+  <div class="bar-editor reveal">
+    <h3>➕ Add a Girl</h3>
+    <div class="bar-form">
+      <input type="text" id="new-bar-name" placeholder="Name e.g. Riya 💫"/>
+      <button class="btn btn-primary" onclick="addGirl()" style="padding:10px 24px">Add</button>
+    </div>
+    <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+      <button onclick="exportData()" class="btn" style="background:var(--green);color:var(--dark);padding:9px 22px;font-size:0.88rem;">💾 Save My Data</button>
+      <label class="btn" style="background:var(--purple);color:#fff;padding:9px 22px;font-size:0.88rem;cursor:pointer;">
+        📂 Load My Data <input type="file" id="import-file" accept=".json" onchange="importData(event)" style="display:none"/>
+      </label>
+      <span id="import-msg" style="color:var(--green);font-size:0.85rem;font-weight:700;display:none">✅ Loaded!</span>
+    </div>
+    <p style="color:rgba(255,255,255,0.35);font-size:0.78rem;margin-top:10px;">💡 Hit "Save My Data" whenever you add names or ratings — then "Load My Data" next time to restore everything instantly.</p>
+  </div>
+  <div class="bars-container" id="bars-container"></div>
+  <div class="verdict" id="verdict">
+    <h3 id="verdict-text">🏆 And the winner is...</h3>
+    <p id="verdict-sub"></p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title reveal">
+    <span class="pill" style="background:var(--purple);color:#fff;">📬 Say hi!</span>
+    <h2>Get In Touch</h2>
+  </div>
+  <div class="contact-box reveal">
+    <p>Not everyone gets a reply — but go ahead, try your luck 😏</p>
+    <a href="#" class="btn btn-primary" style="display:inline-block;margin-bottom:20px">✉️ Email Me</a>
+    <div class="social-links">
+      <a href="#" class="social-btn" style="background:#1877f2;color:#fff">📘 Facebook</a>
+      <a href="#" class="social-btn" style="background:#e4405f;color:#fff">📸 Instagram</a>
+      <a href="#" class="social-btn" style="background:#333;color:#fff">🐙 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Selectively Interested · Only the finest need apply <span>🥂</span> · © 2026
+</footer>
+
+<script>
+const CATEGORIES = ['Caring','Loving','Gifts','Extra Effort','Vibes','Benefits','Extra Benefits','Looks'];
+const STORAGE_KEY = 'selectively_interested_v1';
+
+const DEFAULT_GIRLS = [
+  {name:"Arshita 🍹"},{name:"Advika 🍸"},{name:"Punnyaa 🌸"},{name:"Anvi 🎉"}
+];
+
+function emptyRatings(){
+  const r={};
+  CATEGORIES.forEach(c=>r[c]=0);
+  return r;
+}
+
+function saveData(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(bars)); }catch(e){}
+}
+
+function loadData(){
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(saved){
+      const parsed = JSON.parse(saved);
+      return parsed.map(b=>({
+        name: b.name,
+        ratings: {...emptyRatings(), ...b.ratings}
+      }));
+    }
+  }catch(e){}
+  return DEFAULT_GIRLS.map(g=>({name:g.name, ratings:emptyRatings()}));
+}
+
+let bars = loadData();
+
+function avgScore(bar){
+  const vals = Object.values(bar.ratings);
+  const filled = vals.filter(v=>v>0);
+  if(!filled.length) return 0;
+  return filled.reduce((a,b)=>a+b,0)/filled.length;
+}
+
+function renderBars(){
+  const container = document.getElementById('bars-container');
+  const scores = bars.map(b=>avgScore(b));
+  const maxScore = Math.max(...scores);
+
+  container.innerHTML = bars.map((bar,bi)=>{
+    const score = scores[bi];
+    const isWinner = score>0 && score===maxScore;
+    const safeId = bi;
+    return `
+      <div class="bar-card ${isWinner?'winner':''} reveal">
+        ${isWinner?'<div class="winner-badge">🏆 WINNER</div>':''}
+        <div class="bar-name">${bar.name}</div>
+        ${CATEGORIES.map(cat=>{
+          const safecat = cat.replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_]/g,'');
+          return `
+          <div class="bar-rating-row">
+            <span class="bar-rating-label">${cat}</span>
+            <div class="bar-stars" id="st_${safeId}_${safecat}">
+              ${[1,2,3,4,5].map(s=>`
+                <span
+                  onclick="setRating(${bi},'${cat}',${s})"
+                  onmouseover="hoverStars(${bi},'${cat}',${s})"
+                  onmouseout="resetStars(${bi},'${cat}')"
+                  style="color:${bar.ratings[cat]>=s?'#ffe45e':'rgba(255,255,255,0.2)'}">★</span>
+              `).join('')}
+            </div>
+          </div>`;
+        }).join('')}
+        <div class="bar-score">
+          <span class="score-label">OVERALL</span>
+          <span class="score-value ${isWinner?'best':''}">${score>0?score.toFixed(1):'--'}</span>
+        </div>
+        <button onclick="removeGirl(${bi})" style="margin-top:14px;background:rgba(255,80,80,0.12);border:1px solid rgba(255,80,80,0.3);color:rgba(255,120,120,0.9);padding:6px 16px;border-radius:50px;cursor:pointer;font-size:0.8rem;font-weight:700;font-family:Nunito,sans-serif;">🗑 Remove</button>
+      </div>`;
+  }).join('');
+
+  const verdict = document.getElementById('verdict');
+  if(bars.length>=2 && maxScore>0){
+    verdict.classList.add('show');
+    const winner = bars[scores.indexOf(maxScore)];
+    document.getElementById('verdict-text').textContent = `🏆 ${winner.name} wins!`;
+    document.getElementById('verdict-sub').textContent = `With a score of ${maxScore.toFixed(1)}/5 — she's the one! 💖`;
+  } else {
+    verdict.classList.remove('show');
+  }
+  observeReveal();
+}
+
+function getStarEl(bi, cat){
+  const safecat = cat.replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_]/g,'');
+  return document.getElementById(`st_${bi}_${safecat}`);
+}
+
+function setRating(bi, cat, val){
+  bars[bi].ratings[cat] = val;
+  saveData();
+  renderBars();
+}
+
+function hoverStars(bi, cat, val){
+  const el = getStarEl(bi, cat);
+  if(!el) return;
+  el.querySelectorAll('span').forEach((s,i)=>{
+    s.style.color = i<val ? '#ffe45e' : 'rgba(255,255,255,0.2)';
+  });
+}
+
+function resetStars(bi, cat){
+  const el = getStarEl(bi, cat);
+  if(!el) return;
+  const rating = bars[bi].ratings[cat];
+  el.querySelectorAll('span').forEach((s,i)=>{
+    s.style.color = i<rating ? '#ffe45e' : 'rgba(255,255,255,0.2)';
+  });
+}
+
+function addGirl(){
+  const input = document.getElementById('new-bar-name');
+  const name = input.value.trim();
+  if(!name) return;
+  bars.push({name, ratings:emptyRatings()});
+  input.value='';
+  saveData();
+  renderBars();
+}
+
+function removeGirl(idx){
+  bars.splice(idx,1);
+  saveData();
+  renderBars();
+}
+
+function observeReveal(){
+  const els = document.querySelectorAll('.reveal:not(.visible)');
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  },{threshold:0.1});
+  els.forEach(el=>obs.observe(el));
+}
+
+function exportData(){
+  const blob = new Blob([JSON.stringify(bars, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'selectively_interested_backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function importData(event){
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const parsed = JSON.parse(e.target.result);
+      bars = parsed.map(b=>({
+        name: b.name,
+        ratings: {...emptyRatings(), ...b.ratings}
+      }));
+      saveData();
+      renderBars();
+      const msg = document.getElementById('import-msg');
+      msg.style.display = 'inline';
+      setTimeout(()=>msg.style.display='none', 3000);
+    } catch(err){
+      alert('Oops! That file looks corrupted. Please use a backup file saved from this site.');
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+renderBars();
+observeReveal();
+
+// ---- PWA: Inline Manifest ----
+const manifestObj = {
+  name: "Selectively Interested 🥂",
+  short_name: "Selectively 🥂",
+  description: "My personal portfolio and girl rating app",
+  start_url: "./selectively_interested.html",
+  display: "standalone",
+  background_color: "#2d2640",
+  theme_color: "#2d2640",
+  icons: [{
+    src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+    sizes: "192x192", type: "image/png", purpose: "any maskable"
+  }]
+};
+try {
+  const mBlob = new Blob([JSON.stringify(manifestObj)], {type:'application/manifest+json'});
+  const mURL = URL.createObjectURL(mBlob);
+  const mLink = document.createElement('link');
+  mLink.rel = 'manifest'; mLink.href = mURL;
+  document.head.appendChild(mLink);
+} catch(e){}
+
+// ---- PWA: Service Worker (offline support) ----
+if('serviceWorker' in navigator){
+  const swCode = `
+    const CACHE = 'si-v1';
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './selectively_interested.html'])));
+      self.skipWaiting();
+    });
+    self.addEventListener('fetch', e => {
+      e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./selectively_interested.html'))));
+    });
+  `;
+  try {
+    const swBlob = new Blob([swCode], {type:'application/javascript'});
+    const swURL = URL.createObjectURL(swBlob);
+    navigator.serviceWorker.register(swURL).catch(()=>{});
+  } catch(e){}
+}
+
+// ---- PWA: Install Button ----
+let deferredPrompt = null;
+const installBtn = document.getElementById('install-btn');
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if(installBtn) installBtn.style.display = 'flex';
+});
+
+window.addEventListener('appinstalled', () => {
+  if(installBtn) installBtn.style.display = 'none';
+  deferredPrompt = null;
+});
+
+function installApp(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; });
+  }
+}
+</script>
+</body>
+</html>
